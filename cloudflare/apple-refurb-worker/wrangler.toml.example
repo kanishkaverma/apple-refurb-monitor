@@ -1,0 +1,25 @@
+name = "apple-refurb-scraper"
+main = "src/index.js"
+compatibility_date = "2024-09-23"
+compatibility_flags = ["nodejs_compat"]
+
+[triggers]
+# Run once daily at 9am PST (5pm UTC)
+crons = ["0 17 * * *"]
+
+# KV namespace for storing previous state
+# Create with: wrangler kv namespace create REFURB_KV
+[[kv_namespaces]]
+binding = "REFURB_KV"
+id = "YOUR_KV_NAMESPACE_ID"
+
+# Browser Rendering API (for headless Chrome)
+[browser]
+binding = "BROWSER"
+
+# Secrets (set via wrangler secret put):
+# - TELEGRAM_BOT_TOKEN
+# - TELEGRAM_CHAT_ID
+
+[vars]
+CATEGORIES = "mac"
